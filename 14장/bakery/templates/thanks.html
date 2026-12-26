@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>예약 완료</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>예약이 접수되었습니다</h1>
+  <p>{{ name }}님, {{ item }} {{ count }}개를 준비해 두겠습니다.</p>
+  <p><a href="{{ url_for('home') }}">처음으로</a></p>
+</body>
+</html>

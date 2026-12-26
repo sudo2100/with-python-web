@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>달콤 빵집</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>달콤 빵집</h1>
+  <h2>오늘의 빵</h2>
+  <ul>
+    {% for bread in menu %}
+      {% if bread.today %}
+        <li class="menu"><span class="name">{{ bread.name }}</span>
+            <span class="price">{{ bread.price }}원</span></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  <p><a href="{{ url_for('reserve') }}">예약하러 가기</a></p>
+</body>
+</html>

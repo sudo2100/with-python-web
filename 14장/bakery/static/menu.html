@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>메뉴판</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>전체 메뉴</h1>
+  <ul id="menu">불러오는 중…</ul>
+  <script>
+    fetch("/api/menu")
+      .then(function (res) { return res.json(); })
+      .then(function (menu) {
+        let html = "";
+        for (const bread of menu) {
+          const mark = bread.today ? " (오늘 있음)" : "";
+          html += `<li class="menu">${bread.name} <span class="price">${bread.price}원${mark}</span></li>`;
+        }
+        document.querySelector("#menu").innerHTML = html;
+      });
+  </script>
+</body>
+</html>

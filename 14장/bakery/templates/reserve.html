@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>빵 예약</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>빵 예약하기</h1>
+  <form method="post">
+    <p><label>이름 <input name="name" required></label></p>
+    <p><label>연락처 <input name="phone" required></label></p>
+    <p><label>메뉴
+      <select name="item">
+        {% for bread in menu %}
+          <option>{{ bread.name }}</option>
+        {% endfor %}
+      </select></label></p>
+    <p><label>개수 <input name="count" type="number" min="1" value="1"></label></p>
+    <button type="submit">예약하기</button>
+  </form>
+</body>
+</html>

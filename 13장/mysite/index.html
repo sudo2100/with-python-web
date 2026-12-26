@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8f6ff">
+  <title>종로 탐험가 | 나를 소개합니다</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18344c;
+      --muted: #607b90;
+      --blue: #5bb7e8;
+      --deep-blue: #247db2;
+      --sky: #eaf7ff;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    .site-nav {
+      width: min(100%, 760px);
+      margin: 0 0 18px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 16px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 8px 24px rgba(49, 90, 115, .08);
+    }
+    .weather-info {
+      flex: 0 0 auto;
+      align-self: center;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: #e6f4fb;
+      color: #246b91;
+      font-size: .82rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .site-nav a {
+      min-width: 108px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      color: #34566b;
+      font-size: .92rem;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+    .site-nav a:hover, .site-nav a:focus-visible {
+      outline: none;
+      background: #e4f3fb;
+      color: #176b9a;
+    }
+    @media (max-width: 480px) {
+      .site-nav { margin-bottom: 14px; }
+      .weather-info { padding: 10px 8px; font-size: .72rem; }
+      .site-nav a { flex: 1; min-width: 0; padding: 10px 8px; font-size: .82rem; }
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 20px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: radial-gradient(ellipse at 15% 10%, #d4f0ff 0, transparent 32%),
+                  radial-gradient(ellipse at 90% 85%, #d8f3ff 0, transparent 30%),
+                  linear-gradient(145deg, #f4fbff, #e5f5ff);
+    }
+    .page { width: min(100%, 760px); }
+    .profile {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 7vw, 60px);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 28px;
+      background: rgba(255,255,255,.8);
+      box-shadow: 0 24px 70px rgba(49, 119, 158, .13);
+      backdrop-filter: blur(12px);
+    }
+    .profile::before {
+      content: "";
+      position: absolute;
+      width: 210px; height: 210px;
+      top: -120px; right: -70px;
+      border-radius: 50%;
+      background: #c6ecff;
+      opacity: .65;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: var(--deep-blue);
+      font-size: .84rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .eyebrow::before { content: "✦"; font-size: 1rem; }
+    .name-row { display: flex; align-items: center; gap: 50px; }
+    .portrait { flex: 0 0 112px; width: 112px; height: 112px; margin: 0; display: block; object-fit: cover; border: 4px solid #fff; border-radius: 50%; box-shadow: 0 8px 24px rgba(49, 119, 158, .16); }
+    h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 4rem); line-height: 1.12; letter-spacing: -.055em; }
+    .intro { margin: 16px 0 0; color: var(--muted); font-size: clamp(1rem, 3vw, 1.2rem); line-height: 1.7; }
+    .divider { height: 1px; margin: 34px 0; background: #dcecf5; }
+    h2 { margin: 0 0 16px; font-size: 1.08rem; letter-spacing: -.02em; }
+    .hobbies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .hobby {
+      min-height: 112px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid #d8eef9;
+      border-radius: 18px;
+      background: linear-gradient(150deg, #f8fdff, #eaf7ff);
+      color: #24445e;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .hobby:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(47, 130, 173, .12); }
+    .hobby span { font-size: 1.55rem; }
+    .goal {
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-radius: 18px;
+      background: #e7f5ff;
+      color: #225779;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .goal .icon {
+      flex: 0 0 42px;
+      width: 42px; height: 42px;
+      display: grid; place-items: center;
+      border-radius: 14px;
+      background: white;
+      font-size: 1.2rem;
+    }
+    .program-card {
+      margin-top: 18px;
+      padding: 24px clamp(22px, 5vw, 34px);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 22px;
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 14px 38px rgba(49, 119, 158, .1);
+      text-align: center;
+    }
+    .program-card h2 { margin: 0; }
+    .program-card p { margin: 8px 0 18px; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+    .download-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: var(--deep-blue);
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+      box-shadow: 0 7px 16px rgba(36, 125, 178, .2);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .download-button:hover, .download-button:focus-visible { background: #176b9a; transform: translateY(-2px); }
+    .download-button:focus-visible { outline: 3px solid #a7dcf7; outline-offset: 3px; }
+    footer { margin-top: 24px; text-align: center; color: #89a3b5; font-size: .82rem; }
+    @media (max-width: 520px) {
+      body { padding: 18px 14px; }
+      .profile { border-radius: 22px; }
+      .name-row { gap: 50px; }
+      .portrait { flex-basis: 84px; width: 84px; height: 84px; }
+      .hobbies { grid-template-columns: 1fr; }
+      .hobby { min-height: 76px; flex-direction: row; justify-content: flex-start; align-items: center; padding: 14px 18px; }
+      .divider { margin: 27px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="주요 메뉴">
+    <span class="weather-info" id="weather-info" role="status" aria-live="polite">날씨 정보 없음</span>
+    <a href="index.html">홈</a>
+    <a href="menu.html">카페 메뉴</a>
+  </nav>
+  <main class="page">
+    <section class="profile" aria-labelledby="name">
+      <p class="eyebrow">안녕하세요, 반가워요</p>
+      <div class="name-row">
+        <h1 id="name">종로 탐험가</h1>
+        <img class="portrait" src="me.jpg" alt="산과 카메라를 배경으로 웃고 있는 탐험가 일러스트">
+      </div>
+      <p class="intro">AI와 함께 웹을 만드는 중입니다</p>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <section aria-labelledby="hobby-title">
+        <h2 id="hobby-title">좋아하는 것들</h2>
+        <div class="hobbies">
+          <div class="hobby"><span aria-hidden="true">⛰️</span>등산</div>
+          <div class="hobby"><span aria-hidden="true">📷</span>사진</div>
+          <div class="hobby"><span aria-hidden="true">☕</span>커피 내리기</div>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <section aria-labelledby="goal-title">
+        <h2 id="goal-title">올해의 목표</h2>
+        <div class="goal"><span class="icon" aria-hidden="true">🚀</span><span>내 웹사이트 공개하기</span></div>
+      </section>
+    </section>
+    <section class="program-card" aria-labelledby="program-title">
+      <h2 id="program-title">내가 만든 프로그램</h2>
+      <p>QR 코드를 간편하게 만들어 보세요.</p>
+      <a class="download-button" href="QRMaker.exe" download>
+        <span aria-hidden="true">⬇</span> QRMaker.exe 다운로드
+      </a>
+    </section>
+    <footer>오늘의 작은 한 걸음이 멋진 웹사이트가 되도록</footer>
+  </main>
+  <script>
+    (async function loadWeather() {
+      const display = document.getElementById("weather-info");
+      try {
+        const response = await fetch("weather.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("weather.json을 읽을 수 없습니다.");
+        const data = await response.json();
+        const firstHour = data?.hours?.[0];
+        const temperature = Number(firstHour?.temp);
+        const sky = typeof firstHour?.sky === "string" ? firstHour.sky.trim() : "";
+        if (!Number.isFinite(temperature) || !sky) throw new Error("날씨 정보가 없습니다.");
+        const formattedTemperature = Number.isInteger(temperature) ? temperature : Math.round(temperature);
+        const skyIcons = {
+          "맑음": "☀️",
+          "구름많음": "⛅",
+          "흐림": "☁️",
+          "비": "🌧️",
+          "빗방울": "🌧️",
+          "눈": "❄️",
+          "눈날림": "❄️",
+          "비/눈": "🌨️",
+          "빗방울눈날림": "🌨️"
+        };
+        const skyDisplay = document.createElement("span");
+        skyDisplay.textContent = skyIcons[sky] || sky;
+        skyDisplay.title = sky;
+        skyDisplay.setAttribute("aria-label", sky);
+        display.replaceChildren(document.createTextNode(`${formattedTemperature}℃ `), skyDisplay);
+      } catch {
+        display.textContent = "날씨 정보 없음";
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
