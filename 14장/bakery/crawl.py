@@ -1,7 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 
-url = "http://127.0.0.1:5000/"            # 13.2~13.4에서 만든 내 서버
+url = "http://127.0.0.1:5000/"            # 14.2~14.4에서 만든 내 서버
 res = requests.get(url, timeout=10)
 print(res.status_code)
 
