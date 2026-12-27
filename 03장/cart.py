@@ -10,7 +10,7 @@ class Cart:
         if bread in self.items:
             del self.items[bread]
         else:
-            print(bread, "은(는) 장바구니에 없습니다.")
+            print(f"{bread}은(는) 장바구니에 없습니다.")
 
     def total(self, prices):
         result = 0
@@ -24,9 +24,9 @@ cart1.add("바게트")
 cart1.add("소금빵", 3)
 cart1.add("바게트")
 print(cart1.owner, cart1.items)
-print("합계:", cart1.total(prices), "원")
+print(f"합계: {cart1.total(prices)}원")
 cart1.remove("깜파뉴")
 
 cart2 = Cart("안영이")
 cart2.add("깜파뉴", 2)
-print(cart2.owner, cart2.items, cart2.total(prices), "원")
+print(f"{cart2.owner} {cart2.items} {cart2.total(prices)}원")

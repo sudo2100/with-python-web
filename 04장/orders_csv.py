@@ -20,4 +20,4 @@ with open("orders.csv", "r", encoding="utf-8-sig") as f:
     for row in reader:
         print(row)
         total += int(row[3])
-print("매출 합계:", total, "원")
+print(f"매출 합계: {total}원")

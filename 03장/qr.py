@@ -1,6 +1,6 @@
 import qrcode
 
-url = "https://sudo2100.github.io/mysite/"
-img = qrcode.make(url)
-img.save("mysite_qr.png")
-print("QR 코드를 만들었습니다:", url)
+data = input("QR 코드로 만들 URL이나 텍스트: ").strip()
+img = qrcode.make(data)
+img.save("qrcode.png")
+print("qrcode.png 저장 완료!")

@@ -44,4 +44,4 @@ if __name__ == "__main__":
     }
     with open(SAVE_TO, "w", encoding="utf-8") as f:
         json.dump(weather, f, ensure_ascii=False, indent=2)
-    print("weather.json 저장:", weather["updated"], len(weather["hours"]), "시간")
+    print(f"weather.json 저장: {weather['updated']} {len(weather['hours'])}시간")

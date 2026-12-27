@@ -21,7 +21,7 @@ items = data["response"]["body"]["items"]["item"]  # 예보 목록
 
 for item in items:
     if item["category"] == "T1H":                  # 기온만 골라 출력
-        print(item["fcstTime"], item["fcstValue"], "℃")
+        print(f"{item['fcstTime']} {item['fcstValue']}℃")
 
 # 판다스로 시간별 표 만들기
 import pandas as pd
